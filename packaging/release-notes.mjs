@@ -20,5 +20,5 @@ if (!section) {
     process.exit(1);
 }
 
-console.log(`For Joomla 3.9 and 3.10. Install \`pkg_fastcomments-joomla3-${version}.zip\` from the assets below under **Extensions > Manage > Install**. The Source code archives are the repository, not an installable package. For Joomla 5 and 6, use [FastComments for Joomla](https://github.com/FastComments/fastcomments-joomla/releases/latest).\n`);
+console.log(`For Joomla 3.9 and 3.10. Install \`pkg_fastcomments-joomla3-${version}.zip\` from the assets below under **Extensions > Manage > Install**. The Source code archives are the repository, not an installable package. For Joomla 4.4, 5 and 6, use [FastComments for Joomla](https://github.com/FastComments/fastcomments-joomla/releases/latest).\n`);
 console.log(section.slice(section.indexOf('\n') + 1).trim());

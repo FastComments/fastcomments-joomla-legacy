@@ -52,6 +52,20 @@ if (!$installed) {
         exit(1);
     }
 
+    // The core schema version, as the web installer records it: the newest
+    // update file. Core updates apply the schema changes that follow it.
+    $schema = '';
+    foreach (glob($root . '/administrator/components/com_admin/sql/updates/mysql/*.sql') as $file) {
+        $version = basename($file, '.sql');
+        if ($schema === '' || version_compare($version, $schema, '>')) {
+            $schema = $version;
+        }
+    }
+    $mysqli->query(
+        "INSERT INTO {$prefix}schemas (extension_id, version_id) SELECT extension_id, '" . $mysqli->real_escape_string($schema) . "'"
+        . " FROM {$prefix}extensions WHERE type = 'file' AND element = 'joomla'"
+    );
+
     $password = $mysqli->real_escape_string(password_hash('AdminPass123456', PASSWORD_BCRYPT));
     $mysqli->query(
         "INSERT INTO {$prefix}users (name, username, email, password, block, sendEmail, registerDate, params)"

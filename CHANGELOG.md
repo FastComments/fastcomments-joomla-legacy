@@ -18,4 +18,4 @@ First release, for Joomla 3.9 and 3.10 on PHP 5.6 or later. It brings FastCommen
 - **FastComments - Widget**, **Recent Comments**, **Recent Discussions** and **Top Pages** modules.
 - Server-rendered comments for visitors and crawlers without JavaScript, and no inline scripts.
 - Automatic updates through the Joomla update server.
-- Installing checks the Joomla and PHP versions first, refuses Joomla 4 and later (Joomla 5 and 6 use FastComments for Joomla), and enables both plugins.
+- Installing checks the Joomla and PHP versions first, refuses Joomla 4 and later (Joomla 4.4, 5 and 6 use FastComments for Joomla), and enables both plugins.

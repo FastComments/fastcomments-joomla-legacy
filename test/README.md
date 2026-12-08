@@ -30,7 +30,7 @@ The runner:
 | `JOOMLA_IMAGE=joomla:3.9-php5.6-apache` | Joomla and PHP versions to test. Default `joomla:3.10-php7.4-apache`. |
 | `--reuse` | Keep the running stack; only reinstall the package and reseed. |
 | `--down` | Remove the stack afterwards. |
-| `JOOMLA_PORT`, `MAILPIT_PORT`, `MOCK_API_PORT` | Host ports. Defaults 8088, 8098 and 9088, so this stack can run beside the one for Joomla 4 and later. |
+| `JOOMLA_PORT`, `MAILPIT_PORT`, `MOCK_API_PORT` | Host ports. Defaults 8088, 8098 and 9088, so this stack can run beside the one in FastComments for Joomla. |
 
 With the stack up:
 
@@ -50,6 +50,22 @@ docker compose -f test/docker-compose.yml exec -u www-data joomla php /opt/fixtu
 ```
 
 Remove the stack with `docker compose -f test/docker-compose.yml down -v`.
+
+## Upgrade test
+
+```
+npm run build
+(cd ../fastcomments-joomla && npm run build)
+node test/run-upgrade.mjs
+```
+
+Tests the documented route from this package to FastComments for Joomla:
+
+1. installs Joomla 3.10 on PHP 7.4, this package (without K2, which does not run on Joomla 4) and the seed
+2. upgrades the core to Joomla 4.4 the way Joomla's updater does: copies the Joomla 4.4 files from the official `joomla:4.4` image over the site, then runs the update model's finalisation (`test/fixtures/upgrade-core.php`) for the schema changes, the core update script and the removal of Joomla 3 files, and makes Cassiopeia the site template
+3. runs `test/upgrade/*.test.mjs`: the site still works for guests and logged-in users with this package installed, then FastComments for Joomla installs over it and keeps the settings, threads, SSO, modules, emails and page sync
+
+`MAIN_PACKAGE` points at the package for Joomla 4.4 and later; the default is `../fastcomments-joomla/dist/pkg_fastcomments.zip`.
 
 ## Notes
 

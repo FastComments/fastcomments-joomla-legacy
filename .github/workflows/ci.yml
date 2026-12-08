@@ -63,3 +63,21 @@ jobs:
       - run: node test/run-integration.mjs --down
         env:
           JOOMLA_IMAGE: ${{ matrix.image }}
+
+  upgrade:
+    name: Upgrade from Joomla 3.10 to 4.4
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: FastComments/fastcomments-joomla
+          path: fastcomments-joomla
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node packaging/build.mjs
+      - run: node fastcomments-joomla/packaging/build.mjs
+      - run: node test/run-upgrade.mjs --down
+        env:
+          MAIN_PACKAGE: fastcomments-joomla/dist/pkg_fastcomments.zip

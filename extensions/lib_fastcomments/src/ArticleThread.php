@@ -13,7 +13,7 @@ namespace FastComments\Library;
 /**
  * Which articles get a comment thread, and the thread's identifier (urlId).
  *
- * The identifiers match the FastComments package for Joomla 4 and later, so a
+ * The identifiers match the FastComments package for Joomla 4.4 and later, so a
  * site keeps its comments when it upgrades Joomla.
  *
  * Per-article choices live in the article's attribs, under the keys below.

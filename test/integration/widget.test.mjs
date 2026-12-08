@@ -196,6 +196,18 @@ describe('secure SSO', () => {
         assert.match(user.avatar, /^https:\/\/www\.gravatar\.com\/avatar\/[0-9a-f]{32}/);
     });
 
+    test('a fastcomments plugin can change the user data before it is signed', async () => {
+        // test/fixtures/plg_fastcomments_stafflabel, the README example.
+        const browser = new Browser();
+        await browser.loginSite();
+        const res = await browser.get(articlePath(s.articles.plain, s.categories.blog));
+        const { sso } = articleWidgets(res.text)[0].config;
+        assert.equal(sso.verificationHash, createHmac('sha256', API_SECRET).update(sso.timestamp + sso.userDataJSONBase64).digest('hex'));
+        const user = JSON.parse(Buffer.from(sso.userDataJSONBase64, 'base64').toString('utf8'));
+        assert.equal(user.displayLabel, 'Staff');
+        assert.equal(user.isModerator, true);
+    });
+
     test('the display name and Gravatar follow the settings', async () => {
         setPluginParams({ sso_display_name: 'username', sso_gravatar: 0 });
         try {

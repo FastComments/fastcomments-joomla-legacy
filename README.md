@@ -6,7 +6,7 @@
 
 Add real-time commenting, live chat, collaborative chat and image chat to a Joomla 3 site with [FastComments](https://fastcomments.com), on Joomla articles and on K2 items.
 
-This package is for sites that still run Joomla 3. For Joomla 5 and 6, use [FastComments for Joomla](https://github.com/FastComments/fastcomments-joomla) instead. Both use the same settings and the same thread identifiers, so a site keeps its comments when it upgrades Joomla.
+This package is for sites that still run Joomla 3. For Joomla 4.4, 5 and 6, use [FastComments for Joomla](https://github.com/FastComments/fastcomments-joomla) instead. Both use the same settings and the same thread identifiers, so a site keeps its comments when it upgrades Joomla.
 
 ![FastComments in place of K2's own comments on a K2 item](docs/screenshots/k2-item.webp)
 
@@ -145,7 +145,9 @@ class PlgFastcommentsStaffLabels extends JPlugin
 
 ## Upgrading Joomla
 
-This package refuses to install on Joomla 4 and later. After upgrading the site to Joomla 5 or 6, install [FastComments for Joomla](https://github.com/FastComments/fastcomments-joomla) over it. It is the same `pkg_fastcomments` package with the same plugin and setting names, and articles keep their thread identifiers. K2 runs on Joomla 3 only, so K2 items need a new home before the upgrade.
+This package refuses to install on Joomla 4 and later. Once the site's core is on Joomla 4.4, 5 or 6, install [FastComments for Joomla](https://github.com/FastComments/fastcomments-joomla) over it. It is the same `pkg_fastcomments` package with the same plugin and setting names, so it keeps the plugin settings, and articles keep their thread identifiers. Comments keep working between the core upgrade and installing the new package. K2 runs on Joomla 3 only, so K2 items need a new home before the upgrade.
+
+The route is tested: `test/run-upgrade.mjs` upgrades a Joomla 3.10 site with this package to Joomla 4.4, checks it for guests and logged-in users, installs FastComments for Joomla over it, and checks the settings, threads, SSO, modules, emails and page sync.
 
 ## Building from source
 

@@ -92,7 +92,10 @@ final class SsoBuilder
 
         PluginHelper::importPlugin('fastcomments');
         $altered = $userData;
-        \JEventDispatcher::getInstance()->trigger(self::USER_DATA_EVENT, array($user, &$altered, $mode));
+        // Through the application, not JEventDispatcher: a site that upgrades its
+        // core to Joomla 4 runs this code until it installs the newer package,
+        // and Joomla 4 has no JEventDispatcher.
+        Factory::getApplication()->triggerEvent(self::USER_DATA_EVENT, array($user, &$altered, $mode));
 
         return \is_array($altered) ? $altered : $userData;
     }

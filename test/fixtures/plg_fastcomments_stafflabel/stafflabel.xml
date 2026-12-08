@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" version="3.9" group="fastcomments" method="upgrade">
+    <name>FastComments - Staff Label (test)</name>
+    <version>1.0.0</version>
+    <description>Test plugin for the onFastCommentsUserData event.</description>
+    <files>
+        <filename plugin="stafflabel">stafflabel.php</filename>
+    </files>
+</extension>

@@ -26,7 +26,7 @@ class Pkg_FastcommentsInstallerScript extends InstallerScript
     protected $minimumPhp = '5.6.0';
 
     /**
-     * This build is for Joomla 3. Joomla 5 and 6 use the FastComments package
+     * This build is for Joomla 3. Joomla 4.4, 5 and 6 use the FastComments package
      * from github.com/FastComments/fastcomments-joomla.
      *
      * @param  string  $type    install, update, discover_install or uninstall
