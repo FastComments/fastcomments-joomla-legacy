@@ -145,9 +145,9 @@ class PlgFastcommentsStaffLabels extends JPlugin
 
 ## Upgrading Joomla
 
-This package refuses to install on Joomla 4 and later. Once the site's core is on Joomla 4.4, 5 or 6, install [FastComments for Joomla](https://github.com/FastComments/fastcomments-joomla) over it. It is the same `pkg_fastcomments` package with the same plugin and setting names, so it keeps the plugin settings, and articles keep their thread identifiers. Comments keep working between the core upgrade and installing the new package. K2 runs on Joomla 3 only, so K2 items need a new home before the upgrade.
+This package refuses to install on Joomla 4 and later. Once the site's core is on Joomla 4.4, 5 or 6, Joomla offers [FastComments for Joomla](https://github.com/FastComments/fastcomments-joomla) under **System > Update > Extensions**, because this package also registers its update server, which lists only Joomla 4.4 and later. Install that update, or download the package and install it over this one. It is the same `pkg_fastcomments` package with the same plugin and setting names, so it keeps the plugin settings, and articles keep their thread identifiers. Comments keep working between the core upgrade and installing the new package. K2 runs on Joomla 3 only, so K2 items need a new home before the upgrade.
 
-The route is tested: `test/run-upgrade.mjs` upgrades a Joomla 3.10 site with this package to Joomla 4.4, checks it for guests and logged-in users, installs FastComments for Joomla over it, and checks the settings, threads, SSO, modules, emails and page sync.
+The route is tested: `test/run-upgrade.mjs` upgrades a Joomla 3.10 site with this package to Joomla 4.4, checks it for guests and logged-in users, checks that Joomla offers the update only after the core upgrade, installs FastComments for Joomla over it, and checks the settings, threads, SSO, modules, emails and page sync.
 
 ## Building from source
 

@@ -35,6 +35,26 @@ async function signedInUser(browser, path) {
     return JSON.parse(Buffer.from(sso.userDataJSONBase64, 'base64').toString('utf8'));
 }
 
+const UPDATE_SERVERS = [
+    'https://github.com/FastComments/fastcomments-joomla-legacy/releases/latest/download/pkg_fastcomments-update.xml',
+    'https://github.com/FastComments/fastcomments-joomla/releases/latest/download/pkg_fastcomments-update.xml',
+];
+
+describe('updates offered', () => {
+    test('Joomla 3 is offered nothing from the package for Joomla 4.4 and later', () => {
+        const found = JSON.parse(process.env.FC_JOOMLA3_UPDATES);
+        assert.deepEqual(found.servers, UPDATE_SERVERS);
+        assert.deepEqual(found.updates, []);
+    });
+
+    test('after the core upgrade, Joomla 4.4 is offered FastComments for Joomla', () => {
+        const found = JSON.parse(fixture('find-updates.php'));
+        assert.equal(found.updates.length, 1, JSON.stringify(found));
+        assert.notEqual(found.updates[0].version, '1.0.0');
+        assert.match(found.updates[0].detailsurl, /\/fastcomments-joomla\.xml$/);
+    });
+});
+
 describe('Joomla 4.4 with the Joomla 3 package still installed', () => {
     test('the core is on Joomla 4.4 and the Joomla 3 package is still there', () => {
         const pkg = extensions().find((e) => e.element === 'pkg_fastcomments');

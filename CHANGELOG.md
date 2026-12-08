@@ -17,5 +17,5 @@ First release, for Joomla 3.9 and 3.10 on PHP 5.6 or later. It brings FastCommen
 - Data Region setting: United States, European Union, or custom URLs for a dedicated deployment.
 - **FastComments - Widget**, **Recent Comments**, **Recent Discussions** and **Top Pages** modules.
 - Server-rendered comments for visitors and crawlers without JavaScript, and no inline scripts.
-- Automatic updates through the Joomla update server.
+- Automatic updates through the Joomla update server. Once the site's core is upgraded to Joomla 4.4 or later, Joomla offers FastComments for Joomla as the update.
 - Installing checks the Joomla and PHP versions first, refuses Joomla 4 and later (Joomla 4.4, 5 and 6 use FastComments for Joomla), and enables both plugins.

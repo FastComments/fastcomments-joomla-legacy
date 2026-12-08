@@ -63,9 +63,9 @@ Tests the documented route from this package to FastComments for Joomla:
 
 1. installs Joomla 3.10 on PHP 7.4, this package (without K2, which does not run on Joomla 4) and the seed
 2. upgrades the core to Joomla 4.4 the way Joomla's updater does: copies the Joomla 4.4 files from the official `joomla:4.4` image over the site, then runs the update model's finalisation (`test/fixtures/upgrade-core.php`) for the schema changes, the core update script and the removal of Joomla 3 files, and makes Cassiopeia the site template
-3. runs `test/upgrade/*.test.mjs`: the site still works for guests and logged-in users with this package installed, then FastComments for Joomla installs over it and keeps the settings, threads, SSO, modules, emails and page sync
+3. runs `test/upgrade/*.test.mjs`: Joomla's updater offers FastComments for Joomla after the core upgrade and not before, the site still works for guests and logged-in users with this package installed, then FastComments for Joomla installs over it and keeps the settings, threads, SSO, modules, emails and page sync
 
-`MAIN_PACKAGE` points at the package for Joomla 4.4 and later; the default is `../fastcomments-joomla/dist/pkg_fastcomments.zip`.
+`MAIN_PACKAGE` points at the package for Joomla 4.4 and later; the default is `../fastcomments-joomla/dist/pkg_fastcomments.zip`. The update manifest next to it, and this package's own, are copied into the site, and `test/fixtures/find-updates.php` points the two GitHub update server URLs at those copies before it asks Joomla for updates.
 
 ## Notes
 

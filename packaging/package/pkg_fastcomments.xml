@@ -23,5 +23,7 @@
 
     <updateservers>
         <server type="extension" priority="1" name="FastComments">https://github.com/FastComments/fastcomments-joomla-legacy/releases/latest/download/pkg_fastcomments-update.xml</server>
+        <!-- Lists only Joomla 4.4 and later, so a site is offered it once its core is upgraded. -->
+        <server type="extension" priority="2" name="FastComments for Joomla 4.4 and later">https://github.com/FastComments/fastcomments-joomla/releases/latest/download/pkg_fastcomments-update.xml</server>
     </updateservers>
 </extension>

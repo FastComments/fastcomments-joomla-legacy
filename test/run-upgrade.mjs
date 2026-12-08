@@ -20,7 +20,7 @@
 
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { Browser, compose, fixture } from './integration/helpers.mjs';
 import {
     cacheDir, dumpJoomlaLogs, execAsRoot, installFromFolder, installJoomla3, logsTail, root, startStack, step, unpack, versions, waitForSite,
@@ -68,6 +68,14 @@ async function main() {
     const seed = fixture('seed.php');
     console.log(seed);
 
+    // Both update manifests, served by the site itself for find-updates.php.
+    execAsRoot('mkdir', '-p', '/var/www/html/tmp/updates');
+    compose(['cp', join(root, 'dist', 'pkg_fastcomments-update.xml'), 'joomla:/var/www/html/tmp/updates/fastcomments-joomla-legacy.xml']);
+    compose(['cp', join(dirname(mainPackage), 'pkg_fastcomments-update.xml'), 'joomla:/var/www/html/tmp/updates/fastcomments-joomla.xml']);
+    execAsRoot('chown', '-R', 'www-data:www-data', '/var/www/html/tmp/updates');
+    const joomla3Updates = fixture('find-updates.php');
+    console.log(joomla3Updates);
+
     step('upgrading the core to Joomla 4.4');
     execAsRoot('sh', '-c', 'cp -a /opt/cache/joomla-4.4/. /var/www/html/ && rm -rf /var/www/html/installation && chown -R www-data:www-data /var/www/html');
     console.log(fixture('upgrade-core.php'));
@@ -82,7 +90,7 @@ async function main() {
     const result = spawnSync(process.execPath, ['--test', '--test-concurrency=1', 'test/upgrade/*.test.mjs'], {
         cwd: root,
         stdio: 'inherit',
-        env: { ...process.env, FC_SEED: seed },
+        env: { ...process.env, FC_SEED: seed, FC_JOOMLA3_UPDATES: joomla3Updates },
     });
 
     const logs = logsTail();
