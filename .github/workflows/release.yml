@@ -1,0 +1,52 @@
+name: Release
+
+# Publishes the package for a version tag such as v1.0.0 (matching package.json).
+# Either push the tag, or create a release for it on GitHub: both build, test and
+# attach the package to the release. The release carries pkg_fastcomments-update.xml,
+# which installed sites read through the update server URL
+# .../releases/latest/download/pkg_fastcomments-update.xml.
+
+on:
+  push:
+    tags: ['v*']
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+# Creating a release on GitHub with a new tag can fire both events; run them one at a time.
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the tag matches package.json
+        run: |
+          version=$(node -p "require('./package.json').version")
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME does not match package.json $version"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - run: node packaging/build.mjs
+      - run: node test/run-integration.mjs --down
+        env:
+          JOOMLA_IMAGE: joomla:3.9-php5.6-apache
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          assets=("dist/pkg_fastcomments-joomla3-$VERSION.zip" dist/pkg_fastcomments-update.xml)
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${assets[@]}" --clobber
+          else
+            node packaging/release-notes.mjs "$VERSION" > notes.md
+            gh release create "$GITHUB_REF_NAME" "${assets[@]}" \
+              --title "FastComments for Joomla 3, $VERSION" \
+              --notes-file notes.md
+          fi

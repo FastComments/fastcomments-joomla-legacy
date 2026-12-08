@@ -1,0 +1,8 @@
+.idea/
+*.DS_Store
+dist/
+node_modules/
+vendor/
+.phpunit.result.cache
+.phpunit.cache/
+test/.cache/

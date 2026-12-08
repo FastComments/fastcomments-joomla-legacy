@@ -1,0 +1,13 @@
+{
+  "name": "fastcomments-joomla-legacy",
+  "version": "1.0.0",
+  "description": "Build and test tooling for the FastComments package for Joomla 3.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node packaging/build.mjs",
+    "test": "vendor/bin/phpunit",
+    "test:integration": "node test/run-integration.mjs"
+  },
+  "license": "GPL-2.0-or-later"
+}

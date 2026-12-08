@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="package" version="3.9" method="upgrade">
+    <name>PKG_FASTCOMMENTS</name>
+    <packagename>fastcomments</packagename>
+    <author>FastComments</author>
+    <authorEmail>support@fastcomments.com</authorEmail>
+    <authorUrl>https://fastcomments.com</authorUrl>
+    <creationDate>@DATE@</creationDate>
+    <copyright>(C) 2026 FastComments. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>@VERSION@</version>
+    <description>PKG_FASTCOMMENTS_XML_DESCRIPTION</description>
+    <scriptfile>script.php</scriptfile>
+    <blockChildUninstall>true</blockChildUninstall>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/en-GB.pkg_fastcomments.sys.ini</language>
+    </languages>
+
+    <files folder="packages">
+        @FILES@
+    </files>
+
+    <updateservers>
+        <server type="extension" priority="1" name="FastComments">https://github.com/FastComments/fastcomments-joomla-legacy/releases/latest/download/pkg_fastcomments-update.xml</server>
+    </updateservers>
+</extension>

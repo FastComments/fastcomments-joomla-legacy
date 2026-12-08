@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" version="3.9" group="k2" method="upgrade">
+    <name>plg_k2_fastcomments</name>
+    <author>FastComments</author>
+    <creationDate>@DATE@</creationDate>
+    <copyright>(C) 2026 FastComments. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>support@fastcomments.com</authorEmail>
+    <authorUrl>https://fastcomments.com</authorUrl>
+    <version>@VERSION@</version>
+    <description>PLG_K2_FASTCOMMENTS_XML_DESCRIPTION</description>
+
+    <files>
+        <filename plugin="fastcomments">fastcomments.php</filename>
+    </files>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/en-GB.plg_k2_fastcomments.ini</language>
+        <language tag="en-GB">en-GB/en-GB.plg_k2_fastcomments.sys.ini</language>
+    </languages>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="settings_note"
+                       type="note"
+                       description="PLG_K2_FASTCOMMENTS_SETTINGS_NOTE" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>

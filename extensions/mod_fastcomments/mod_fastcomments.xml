@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" version="3.9" client="site" method="upgrade">
+    <name>MOD_FASTCOMMENTS</name>
+    <author>FastComments</author>
+    <creationDate>@DATE@</creationDate>
+    <copyright>(C) 2026 FastComments. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>support@fastcomments.com</authorEmail>
+    <authorUrl>https://fastcomments.com</authorUrl>
+    <version>@VERSION@</version>
+    <description>MOD_FASTCOMMENTS_XML_DESCRIPTION</description>
+
+    <files>
+        <filename module="mod_fastcomments">mod_fastcomments.php</filename>
+        <folder>tmpl</folder>
+    </files>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/en-GB.mod_fastcomments.ini</language>
+        <language tag="en-GB">en-GB/en-GB.mod_fastcomments.sys.ini</language>
+    </languages>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="widget_style"
+                       type="list"
+                       label="MOD_FASTCOMMENTS_STYLE_LABEL"
+                       description="MOD_FASTCOMMENTS_STYLE_DESC"
+                       default="comments">
+                    <option value="comments">MOD_FASTCOMMENTS_STYLE_COMMENTS</option>
+                    <option value="livechat">MOD_FASTCOMMENTS_STYLE_LIVECHAT</option>
+                    <option value="collabchat">MOD_FASTCOMMENTS_STYLE_COLLABCHAT</option>
+                    <option value="collabchat_comments">MOD_FASTCOMMENTS_STYLE_COLLABCHAT_COMMENTS</option>
+                    <option value="imagechat">MOD_FASTCOMMENTS_STYLE_IMAGECHAT</option>
+                </field>
+
+                <field name="identifier"
+                       type="text"
+                       label="MOD_FASTCOMMENTS_IDENTIFIER_LABEL"
+                       description="MOD_FASTCOMMENTS_IDENTIFIER_DESC"
+                       maxlength="200"
+                       filter="string" />
+
+                <field name="content_selector"
+                       type="text"
+                       label="MOD_FASTCOMMENTS_CONTENT_SELECTOR_LABEL"
+                       description="MOD_FASTCOMMENTS_CONTENT_SELECTOR_DESC"
+                       filter="string"
+                       showon="widget_style:collabchat[OR]widget_style:collabchat_comments[OR]widget_style:imagechat" />
+
+                <field name="settings_note"
+                       type="note"
+                       description="MOD_FASTCOMMENTS_SETTINGS_NOTE" />
+            </fieldset>
+            <fieldset name="advanced">
+                <field name="layout"
+                       type="modulelayout"
+                       label="JFIELD_ALT_LAYOUT_LABEL"
+                       description="JFIELD_ALT_MODULE_LAYOUT_DESC" />
+
+                <field name="moduleclass_sfx"
+                       type="textarea"
+                       label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
+                       description="COM_MODULES_FIELD_MODULECLASS_SFX_DESC"
+                       rows="3" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>

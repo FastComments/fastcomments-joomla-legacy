@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" version="3.9" group="content" method="upgrade">
+    <name>plg_content_fastcomments</name>
+    <author>FastComments</author>
+    <creationDate>@DATE@</creationDate>
+    <copyright>(C) 2026 FastComments. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>support@fastcomments.com</authorEmail>
+    <authorUrl>https://fastcomments.com</authorUrl>
+    <version>@VERSION@</version>
+    <description>PLG_CONTENT_FASTCOMMENTS_XML_DESCRIPTION</description>
+
+    <files>
+        <filename plugin="fastcomments">fastcomments.php</filename>
+        <folder>forms</folder>
+        <folder>sql</folder>
+    </files>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/en-GB.plg_content_fastcomments.ini</language>
+        <language tag="en-GB">en-GB/en-GB.plg_content_fastcomments.sys.ini</language>
+    </languages>
+
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.sql</file>
+            <file driver="postgresql" charset="utf8">sql/install.postgresql.sql</file>
+        </sql>
+    </install>
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.mysql.sql</file>
+            <file driver="postgresql" charset="utf8">sql/uninstall.postgresql.sql</file>
+        </sql>
+    </uninstall>
+    <update>
+        <schemas>
+            <schemapath type="mysql">sql/updates/mysql</schemapath>
+            <schemapath type="postgresql">sql/updates/postgresql</schemapath>
+        </schemas>
+    </update>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="tenant_id"
+                       type="text"
+                       label="PLG_CONTENT_FASTCOMMENTS_TENANT_ID_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_TENANT_ID_DESC"
+                       filter="string"
+                       required="true" />
+
+                <field name="api_secret"
+                       type="password"
+                       label="PLG_CONTENT_FASTCOMMENTS_API_SECRET_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_API_SECRET_DESC"
+                       autocomplete="off"
+                       filter="raw" />
+
+                <field name="region"
+                       type="list"
+                       label="PLG_CONTENT_FASTCOMMENTS_REGION_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_REGION_DESC"
+                       default="us">
+                    <option value="us">PLG_CONTENT_FASTCOMMENTS_REGION_US</option>
+                    <option value="eu">PLG_CONTENT_FASTCOMMENTS_REGION_EU</option>
+                    <option value="custom">PLG_CONTENT_FASTCOMMENTS_REGION_CUSTOM</option>
+                </field>
+
+                <field name="cdn_url"
+                       type="url"
+                       label="PLG_CONTENT_FASTCOMMENTS_CDN_URL_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_CDN_URL_DESC"
+                       filter="url"
+                       validate="url"
+                       showon="region:custom" />
+
+                <field name="site_url"
+                       type="url"
+                       label="PLG_CONTENT_FASTCOMMENTS_SITE_URL_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_SITE_URL_DESC"
+                       filter="url"
+                       validate="url"
+                       showon="region:custom" />
+
+                <field name="comment_style"
+                       type="list"
+                       label="PLG_CONTENT_FASTCOMMENTS_COMMENT_STYLE_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_COMMENT_STYLE_DESC"
+                       default="comments">
+                    <option value="comments">PLG_CONTENT_FASTCOMMENTS_COMMENT_STYLE_COMMENTS</option>
+                    <option value="collabchat_comments">PLG_CONTENT_FASTCOMMENTS_COMMENT_STYLE_COLLABCHAT_COMMENTS</option>
+                    <option value="collabchat">PLG_CONTENT_FASTCOMMENTS_COMMENT_STYLE_COLLABCHAT</option>
+                    <option value="livechat">PLG_CONTENT_FASTCOMMENTS_COMMENT_STYLE_LIVECHAT</option>
+                    <option value="imagechat">PLG_CONTENT_FASTCOMMENTS_COMMENT_STYLE_IMAGECHAT</option>
+                </field>
+
+                <field name="show_counts"
+                       type="radio"
+                       class="btn-group btn-group-yesno"
+                       label="PLG_CONTENT_FASTCOMMENTS_SHOW_COUNTS_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_SHOW_COUNTS_DESC"
+                       default="0"
+                       filter="integer">
+                    <option value="1">JYES</option>
+                    <option value="0">JNO</option>
+                </field>
+            </fieldset>
+
+            <fieldset name="display" label="PLG_CONTENT_FASTCOMMENTS_FIELDSET_DISPLAY_LABEL">
+                <field name="access"
+                       type="accesslevel"
+                       label="PLG_CONTENT_FASTCOMMENTS_ACCESS_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_ACCESS_DESC"
+                       default="1"
+                       filter="integer" />
+
+                <field name="category_mode"
+                       type="list"
+                       label="PLG_CONTENT_FASTCOMMENTS_CATEGORY_MODE_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_CATEGORY_MODE_DESC"
+                       default="all">
+                    <option value="all">PLG_CONTENT_FASTCOMMENTS_CATEGORY_MODE_ALL</option>
+                    <option value="include">PLG_CONTENT_FASTCOMMENTS_CATEGORY_MODE_INCLUDE</option>
+                    <option value="exclude">PLG_CONTENT_FASTCOMMENTS_CATEGORY_MODE_EXCLUDE</option>
+                </field>
+
+                <field name="categories"
+                       type="category"
+                       extension="com_content"
+                       multiple="true"
+                       label="PLG_CONTENT_FASTCOMMENTS_CATEGORIES_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_CATEGORIES_DESC"
+                       filter="int_array"
+                       showon="category_mode!:all" />
+
+                <field name="display_note"
+                       type="note"
+                       description="PLG_CONTENT_FASTCOMMENTS_DISPLAY_NOTE" />
+            </fieldset>
+
+            <fieldset name="k2" label="PLG_CONTENT_FASTCOMMENTS_FIELDSET_K2_LABEL">
+                <field name="k2_note"
+                       type="note"
+                       description="PLG_CONTENT_FASTCOMMENTS_K2_NOTE" />
+
+                <field name="k2_identifier"
+                       type="list"
+                       label="PLG_CONTENT_FASTCOMMENTS_K2_IDENTIFIER_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_K2_IDENTIFIER_DESC"
+                       default="id">
+                    <option value="id">PLG_CONTENT_FASTCOMMENTS_K2_IDENTIFIER_ID</option>
+                    <option value="prefixed">PLG_CONTENT_FASTCOMMENTS_K2_IDENTIFIER_PREFIXED</option>
+                </field>
+            </fieldset>
+
+            <fieldset name="sso" label="PLG_CONTENT_FASTCOMMENTS_FIELDSET_SSO_LABEL">
+                <field name="sso_mode"
+                       type="list"
+                       label="PLG_CONTENT_FASTCOMMENTS_SSO_MODE_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_SSO_MODE_DESC"
+                       default="none">
+                    <option value="none">PLG_CONTENT_FASTCOMMENTS_SSO_MODE_NONE</option>
+                    <option value="secure">PLG_CONTENT_FASTCOMMENTS_SSO_MODE_SECURE</option>
+                    <option value="simple">PLG_CONTENT_FASTCOMMENTS_SSO_MODE_SIMPLE</option>
+                </field>
+
+                <field name="sso_display_name"
+                       type="list"
+                       label="PLG_CONTENT_FASTCOMMENTS_SSO_DISPLAY_NAME_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_SSO_DISPLAY_NAME_DESC"
+                       default="name"
+                       showon="sso_mode!:none">
+                    <option value="name">PLG_CONTENT_FASTCOMMENTS_SSO_DISPLAY_NAME_NAME</option>
+                    <option value="username">PLG_CONTENT_FASTCOMMENTS_SSO_DISPLAY_NAME_USERNAME</option>
+                </field>
+
+                <field name="sso_gravatar"
+                       type="radio"
+                       class="btn-group btn-group-yesno"
+                       label="PLG_CONTENT_FASTCOMMENTS_SSO_GRAVATAR_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_SSO_GRAVATAR_DESC"
+                       default="1"
+                       filter="integer"
+                       showon="sso_mode!:none">
+                    <option value="1">JYES</option>
+                    <option value="0">JNO</option>
+                </field>
+            </fieldset>
+
+            <fieldset name="sync" label="PLG_CONTENT_FASTCOMMENTS_FIELDSET_SYNC_LABEL">
+                <field name="sync_pages"
+                       type="radio"
+                       class="btn-group btn-group-yesno"
+                       label="PLG_CONTENT_FASTCOMMENTS_SYNC_PAGES_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_SYNC_PAGES_DESC"
+                       default="1"
+                       filter="integer">
+                    <option value="1">JYES</option>
+                    <option value="0">JNO</option>
+                </field>
+
+                <field name="email_notifications"
+                       type="radio"
+                       class="btn-group btn-group-yesno"
+                       label="PLG_CONTENT_FASTCOMMENTS_EMAIL_NOTIFICATIONS_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_EMAIL_NOTIFICATIONS_DESC"
+                       default="0"
+                       filter="integer">
+                    <option value="1">JYES</option>
+                    <option value="0">JNO</option>
+                </field>
+
+                <field name="webhook_note"
+                       type="note"
+                       label="PLG_CONTENT_FASTCOMMENTS_WEBHOOK_NOTE_LABEL"
+                       description="PLG_CONTENT_FASTCOMMENTS_WEBHOOK_NOTE_DESC"
+                       showon="email_notifications:1" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>
