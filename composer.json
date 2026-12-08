@@ -17,6 +17,9 @@
     },
     "config": {
         "sort-packages": true,
-        "platform-check": false
+        "platform-check": false,
+        "platform": {
+            "php": "7.3.0"
+        }
     }
 }
